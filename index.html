@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para mi novia 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: #ffb6c9; /* Rosa más fuerte */
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      color: #e60073; /* Rosa fuerte para textos */
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 90%;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      margin-bottom: 40px;
+      color: #e60073;
+      text-shadow: 2px 2px #fff;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 25px;
+      color: #e60073;
+    }
+
+    button {
+      padding: 15px 30px;
+      margin: 12px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      background-color: #ff4da6;
+      color: white;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.25);
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    .question {
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    #mensajeFinal {
+      display: none;
+      font-size: 1.7rem;
+      margin-top: 20px;
+      color: #b30059;
+      font-weight: bold;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="menu">MENU</h1>
+    <button id="btnComenzar" onclick="iniciar()">Comenzar</button>
+
+    <div id="quiz" style="display:none;">
+      <!-- Pregunta 1 -->
+      <div class="question active" id="q1">
+        <h2>¿Fecha cuando nos hicimos novios? 💕</h2>
+        <button onclick="validar(this,'q1','correcto')">8 de marzo del 2023</button>
+        <button onclick="validar(this,'q1','incorrecto')">14 de febrero del 2022</button>
+        <button onclick="validar(this,'q1','incorrecto')">10 de abril del 2023</button>
+      </div>
+
+      <!-- Pregunta 2 -->
+      <div class="question" id="q2">
+        <h2>¿Qué DJ es mi favorito? 🎶</h2>
+        <button onclick="validar(this,'q2','incorrecto')">Avicii</button>
+        <button onclick="validar(this,'q2','incorrecto')">Martin Garrix</button>
+        <button onclick="validar(this,'q2','incorrecto')">Nico Moreno</button>
+        <button onclick="validar(this,'q2','correcto')">Skrillex</button>
+      </div>
+
+      <!-- Pregunta 3 -->
+      <div class="question" id="q3">
+        <h2>¿Cuál es mi snack favorito? 🍴</h2>
+        <button onclick="validar(this,'q3','correcto')">Bonneles</button>
+        <button onclick="validar(this,'q3','incorrecto')">Pizza</button>
+        <button onclick="validar(this,'q3','incorrecto')">Hamburguesas</button>
+      </div>
+
+      <!-- Pregunta 4 -->
+      <div class="question" id="q4">
+        <h2>¿Cuál es mi cita deseada? 💖</h2>
+        <button onclick="validar(this,'q4','incorrecto')">Restaurante</button>
+        <button onclick="validar(this,'q4','incorrecto')">Concierto juntos</button>
+        <button onclick="validar(this,'q4','incorrecto')">Picnic</button>
+        <button onclick="validar(this,'q4','correcto')">EDC juntos</button>
+      </div>
+
+      <!-- Pregunta 5 -->
+      <div class="question" id="q5">
+        <h2>¿Cuánto tiempo vamos a estar juntos? 💍</h2>
+        <button onclick="validar(this,'q5','incorrecto')">2 años más</button>
+        <button onclick="validar(this,'q5','incorrecto')">6 años más</button>
+        <button onclick="validar(this,'q5','incorrecto')">Mañana último día</button>
+        <button onclick="validar(this,'q5','correcto')">Por siempre</button>
+      </div>
+    </div>
+
+    <div id="mensajeFinal">
+      🎉🎉¡Lo lograste mi amor!🎉🎉
+
+Quiero que sepas que te amo muchísimo ❤️ 
+y que siempre voy a estar para apoyarte.
+ Eres lo mejor de mi vida y no hay nada más bonito que compartirla contigo 💕
+  Gracias por ser tú, por ser mi todo, por siempre estar a mi lado
+  Eres mi felicidad más grande chiamu bonita 
+  Y recuerda que siempre seras mi niña bonita chiquita Para toda la vida te lo prometo 💖💖
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    let preguntaActual = 1;
+
+    function iniciar() {
+      document.getElementById("menu").style.display = "none";
+      document.getElementById("btnComenzar").style.display = "none";
+      document.getElementById("quiz").style.display = "block";
+    }
+
+    function validar(btn, preguntaId, estado) {
+      if (estado === "correcto") {
+        btn.style.backgroundColor = "green";
+        setTimeout(() => {
+          document.getElementById(preguntaId).classList.remove("active");
+          preguntaActual++;
+          let siguiente = document.getElementById("q" + preguntaActual);
+          if (siguiente) {
+            siguiente.classList.add("active");
+          } else {
+            mostrarFinal();
+          }
+        }, 800);
+      } else {
+        btn.style.backgroundColor = "red";
+        alert("UUUUUUUUUY QUE TE PASAAAAAAA, COMO NO VAS A SABER QUE TE SUCEDE AUCH PARA QUE SE TE QUITE EMPIEZA DE NUEVO TONTA ");
+        location.reload();
+      }
+    }
+
+    function mostrarFinal() {
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("mensajeFinal").style.display = "block";
+      lanzarConfeti();
+    }
+
+    // Confeti
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let confettis = [];
+
+    function lanzarConfeti() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      confettis = [];
+      for (let i = 0; i < 200; i++) {
+        confettis.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 6 + 2,
+          d: Math.random() * 200,
+          color: `hsl(${Math.random()*360},100%,50%)`,
+          tilt: Math.floor(Math.random() * 10) - 10
+        });
+      }
+      requestAnimationFrame(drawConfetti);
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettis.forEach(c => {
+        ctx.beginPath();
+        ctx.fillStyle = c.color;
+        ctx.fillRect(c.x, c.y, c.r, c.r);
+        ctx.fill();
+      });
+      updateConfetti();
+      requestAnimationFrame(drawConfetti);
+    }
+
+    function updateConfetti() {
+      confettis.forEach(c => {
+        c.y += Math.cos(c.d) + 1 + c.r/2;
+        c.x += Math.sin(c.d);
+        if (c.y > canvas.height) {
+          c.x = Math.random() * canvas.width;
+          c.y = -10;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
